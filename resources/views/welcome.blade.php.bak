@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkensaCareer - Sistem Rekomendasi Jurusan dan Karir</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="welcome-wrapper">
+            <div class="welcome-card">
+                <div class="logo-large">SKENSA<span>CAREER</span></div>
+                <h1>Sistem Rekomendasi Jurusan & Karir</h1>
+                <p>Temukan potensi dirimu dan raih masa depan yang cerah bersama SkensaCareer.</p>
+                <div class="welcome-buttons">
+                    <a href="{{ route('login') }}" class="btn-login-welcome">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn-register-welcome">Daftar</a>
+                </div>
+                <div class="welcome-footer">
+                    <p>SMK Negeri 1 Denpasar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
