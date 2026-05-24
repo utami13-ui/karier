@@ -29,6 +29,32 @@
 
 	<div class="result-modern">
 		<div class="result-card">
+
+			@if(isset($isLowInterest) && $isLowInterest)
+			<!-- Pesan Khusus untuk Minat Rendah -->
+			<div class="low-interest-card">
+				<h2 class="low-interest-title">Belum Ada Minat yang Jelas</h2>
+				<p class="low-interest-message">
+					Berdasarkan jawaban Anda, sepertinya Anda belum memiliki ketertarikan yang spesifik
+					pada bidang tertentu. Jangan khawatir, ini adalah awal yang baik untuk mulai
+					mengeksplorasi berbagai kemungkinan.
+				</p>
+				<div class="low-interest-tips">
+					<p><strong>Saran untuk Anda:</strong></p>
+					<ul>
+						<li>Coba renungkan kegiatan atau mata pelajaran apa yang paling Anda sukai.</li>
+						<li>Diskusikan dengan guru BK atau orang tua tentang potensi diri Anda.</li>
+						<li>Ikuti survei ini lagi dengan menjawab lebih jujur dan antusias.</li>
+						<li>Eksplorasi berbagai bidang melalui bacaan atau video inspiratif.</li>
+					</ul>
+				</div>
+				<div class="low-interest-actions">
+					<a href="{{ route('survei.index') }}" class="btn-retry">Ulangi Survei</a>
+					<a href="{{ route('profile') }}" class="btn-back">Ke Profil</a>
+				</div>
+			</div>
+			@else
+			<!-- Tampilan Normal Hasil Rekomendasi -->
 			<div class="badge">REKOMENDASI KARIR</div>
 			<div class="category">{{ $topCategory->nama_kategori ?? 'Belum Ada Data' }}</div>
 			<div class="desc">{{ $topCategory->deskripsi ?? 'Ikuti survei untuk mengetahui rekomendasi karirmu.' }}
@@ -73,6 +99,8 @@
 				<a href="{{ route('survei.index') }}" class="btn-primary">Survei Baru</a>
 				<a href="{{ route('profile') }}" class="btn-secondary">Kembali ke Profil</a>
 			</div>
+			@endif
+
 		</div>
 	</div>
 </body>

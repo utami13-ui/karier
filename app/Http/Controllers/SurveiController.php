@@ -82,11 +82,15 @@ class SurveiController extends Controller
             }
         }
 
+        // Deteksi skor rendah (minat tidak jelas)
+        $minInterestThreshold = 7;
+        $isLowInterest = ($topScore < $minInterestThreshold);
+
         $rekomendasiKarir = $topCategory ? PetunjukKarir::where('category_id', $topCategory->id)->get() : collect();
         $surveyDate = $sample->created_at;
 
         $jobListings = [];
-        if ($topCategory) {
+        if ($topCategory && !$isLowInterest) {
             try {
                 $jobListings = $adzunaService->searchJobsWide($topCategory, 5);
                 Log::info('Adzuna job listings retrieved', [
@@ -98,6 +102,6 @@ class SurveiController extends Controller
             }
         }
 
-        return view('survei.result', compact('topCategory', 'rekomendasiKarir', 'surveyDate', 'jobListings'));
+        return view('survei.result', compact('topCategory', 'rekomendasiKarir', 'surveyDate', 'jobListings', 'isLowInterest', 'topScore'));
     }
 }
