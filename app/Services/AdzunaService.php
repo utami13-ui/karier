@@ -10,13 +10,14 @@ class AdzunaService
 {
 	protected ?string $appId = null;
 	protected ?string $apiKey = null;
-	protected array $countryCodes;
-	protected array $countryNames;
+	protected array $countryCodes = [];
+	protected array $countryNames = [];
 
 	public function __construct()
 	{
-		$this->appId = config('services.adzuna.app_id');
-		$this->apiKey = config('services.adzuna.api_key');
+		$this->appId = config('services.adzuna.app_id') ? (string) config('services.adzuna.app_id') : null;
+		$this->apiKey = config('services.adzuna.api_key') ? (string) config('services.adzuna.api_key') : null;
+
 		$this->countryCodes = ['gb', 'us'];
 		$this->countryNames = [
 			'gb' => 'UK',
@@ -27,7 +28,7 @@ class AdzunaService
 	public function searchJobsWide(Category $category, int $resultsPerPage = 5): array
 	{
 		if (empty($this->appId) || empty($this->apiKey)) {
-			Log::error('Adzuna credentials missing');
+			Log::warning('Adzuna credentials missing - Skipping job search safely.');
 			return [];
 		}
 
