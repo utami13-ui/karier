@@ -82,15 +82,32 @@ class SurveiController extends Controller
             }
         }
 
-        // Deteksi skor rendah (minat tidak jelas)
-        $minInterestThreshold = 7;
-        $isLowInterest = ($topScore < $minInterestThreshold);
+        // ========== DETEKSI SEMUA SKOR SAMA (TIE) ==========
+        $allScores = $sessionSurveys->pluck('total_skor')->toArray();
+        $isAllSame = count(array_unique($allScores)) === 1;
+        $isLowInterest = false;
+        $allHighInterest = false;
 
-        $rekomendasiKarir = $topCategory ? PetunjukKarir::where('category_id', $topCategory->id)->get() : collect();
+        if ($isAllSame) {
+            if ($topScore <= 6) {
+                // Semua rendah
+                $isLowInterest = true;
+            } elseif ($topScore >= 10) {
+                // Semua tinggi -> semua bidang cocok
+                $allHighInterest = true;
+            }
+        } else {
+            // Deteksi skor rendah (minat tidak jelas) hanya jika tidak semua sama
+            $minInterestThreshold = 7;
+            $isLowInterest = ($topScore < $minInterestThreshold);
+        }
+        // ==================================================
+
+        $rekomendasiKarir = $topCategory && !$allHighInterest ? PetunjukKarir::where('category_id', $topCategory->id)->get() : collect();
         $surveyDate = $sample->created_at;
 
         $jobListings = [];
-        if ($topCategory && !$isLowInterest) {
+        if ($topCategory && !$isLowInterest && !$allHighInterest) {
             try {
                 $jobListings = $adzunaService->searchJobsWide($topCategory, 5);
                 Log::info('Adzuna job listings retrieved', [
@@ -102,6 +119,14 @@ class SurveiController extends Controller
             }
         }
 
-        return view('survei.result', compact('topCategory', 'rekomendasiKarir', 'surveyDate', 'jobListings', 'isLowInterest', 'topScore'));
+        return view('survei.result', compact(
+            'topCategory',
+            'rekomendasiKarir',
+            'surveyDate',
+            'jobListings',
+            'isLowInterest',
+            'allHighInterest',
+            'topScore'
+        ));
     }
 }

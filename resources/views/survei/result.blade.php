@@ -30,7 +30,30 @@
 	<div class="result-modern">
 		<div class="result-card">
 
-			@if(isset($isLowInterest) && $isLowInterest)
+			@if(isset($allHighInterest) && $allHighInterest)
+			<!-- Pesan Khusus untuk Semua Bidang Minat Tinggi -->
+			<div class="high-interest-card">
+				<h2 class="high-interest-title">Anda Cocok dengan Semua Bidang!</h2>
+				<p class="high-interest-message">
+					Berdasarkan jawaban Anda, Anda memiliki minat yang tinggi di semua kategori. Ini menunjukkan bahwa
+					Anda memiliki potensi besar di berbagai bidang.
+					Jangan ragu untuk mengeksplorasi lebih lanjut bidang yang paling Anda sukai.
+				</p>
+				<div class="high-interest-tips">
+					<p><strong>Saran untuk Anda:</strong></p>
+					<ul>
+						<p>Eksplorasi berbagai bidang melalui kursus online atau kegiatan ekstrakurikuler.</p>
+						<p>Konsultasikan dengan guru BK untuk menentukan prioritas karir.</p>
+						<p>Ikuti survei ini lagi untuk melihat perubahan minat Anda dari waktu ke waktu.</p>
+						<br>
+					</ul>
+				</div>
+				<div class="high-interest-actions">
+					<a href="{{ route('survei.index') }}" class="btn-primary">Survei Baru</a>
+					<a href="{{ route('profile') }}" class="btn-secondary">Ke Profil</a>
+				</div>
+			</div>
+			@elseif(isset($isLowInterest) && $isLowInterest)
 			<!-- Pesan Khusus untuk Minat Rendah -->
 			<div class="low-interest-card">
 				<h2 class="low-interest-title">Belum Ada Minat yang Jelas</h2>
