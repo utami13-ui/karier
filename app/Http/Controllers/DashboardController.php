@@ -47,7 +47,7 @@ class DashboardController extends Controller
 			}
 		}
 
-		// Bagi rekomendasi karir menjadi 3 kiri dan 3 kanan untuk tampilan dua kolom
+		// Bagi rekomendasi karir
 		$leftKarir = $topKarir->slice(0, 3);
 		$rightKarir = $topKarir->slice(3, 3);
 

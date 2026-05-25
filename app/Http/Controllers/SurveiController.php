@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class SurveiController extends Controller
 {
-    // Menampilkan halaman survei dengan 32 pertanyaan yang diacak urutannya
+    // Menampilkan halaman survei dengan 32 pertanyaan
     public function index()
     {
         $pertanyaan = Pertanyaan::with('category')->inRandomOrder()->get();
