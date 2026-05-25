@@ -9,7 +9,6 @@ use App\Models\HasilSurvei;
 
 Route::get('/', function () {
     $categories = Category::all();
-
     $surveys = HasilSurvei::orderBy('created_at')->get();
 
     $sessionMap = [];
@@ -46,18 +45,17 @@ Route::get('/', function () {
     return view('home', compact('categories', 'stats'));
 })->name('home');
 
+// Rute Guest (Hanya untuk tampilan form)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
-
+// Rute Auth (Halaman interaktif)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::get('/survei', [SurveiController::class, 'index'])->name('survei.index');
     Route::post('/survei', [SurveiController::class, 'store'])->name('survei.store');
     Route::get('/survei/hasil/{id?}', [SurveiController::class, 'result'])->name('survei.result');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
