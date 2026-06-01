@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -18,6 +18,7 @@
                 <a href="#home">Beranda</a>
                 <a href="#stats">Statistik</a>
                 <a href="#survey">Survei</a>
+                <a href="#lowongan">Lowongan Mitra</a>
                 <div class="nav-auth">
                     @auth
                     <a href="{{ url('/profile') }}" class="btn-register">Dashboard</a>
@@ -48,7 +49,7 @@
                 </div>
             </div>
             <div class="hero-image">
-                <img src="images/skensaori.jpeg">
+                <img src="images/skensaori.jpeg" alt="SkensaCareer Hero">
             </div>
         </div>
     </section>
@@ -98,6 +99,81 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="lowongan" class="stats" style="background: var(--light); padding-top: 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lowongan Mitra Sekolah</h2>
+                <p>Perusahaan yang bekerja sama dengan SMK Negeri 1 Denpasar membuka lowongan untuk siswa/alumni.</p>
+            </div>
+
+            <form method="GET" action="{{ url('/#lowongan') }}" class="filter-form">
+                <select name="category" class="form-input filter-select">
+                    <option value="">Semua Kategori</option>
+                    @foreach($categories as $cat)
+                    <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->nama_kategori }}
+                    </option>
+                    @endforeach
+                </select>
+                <input type="text" name="location" class="form-input filter-location" placeholder="Lokasi"
+                    value="{{ request('location') }}">
+                <button type="submit" class="btn-main filter-btn">Cari</button>
+                @if(request('category') || request('location'))
+                <a href="{{ url('/#lowongan') }}" class="btn-outline filter-reset">Reset</a>
+                @endif
+            </form>
+
+            <div class="lowongan-scroll-container">
+                <div class="stats-container-jobs">
+                    @forelse($jobs as $job)
+                    <div class="job-card-flex">
+                        <div class="card-content">
+                            <div class="card-header">
+                                <span class="category-name">{{ $job->company }}</span>
+                                @if($job->category)
+                                <span class="percentage-text">{{ $job->category->nama_kategori }}</span>
+                                @endif
+                            </div>
+                            <h3 class="job-card-title">{{ $job->title }}</h3>
+                            <p class="job-card-location">{{ $job->location ?: 'Lokasi tidak disebutkan' }}</p>
+                            <p class="job-card-desc">{{ Str::limit(strip_tags($job->description), 500) }}</p>
+                            <div class="job-card-actions">
+                                <a href="{{ route('jobs.show', $job->id) }}" class="btn-detail">Lihat Detail</a>
+                                @if($job->contact_info)
+                                @php
+                                $isPhone = preg_match('/^[\+\d\s\-\(\)]+$/', $job->contact_info);
+                                if ($isPhone) {
+                                $phoneNumber = preg_replace('/[^0-9+]/', '', $job->contact_info);
+                                if (substr($phoneNumber, 0, 1) == '0') {
+                                $phoneNumber = '62' . substr($phoneNumber, 1);
+                                } elseif (substr($phoneNumber, 0, 1) == '+') {
+                                $phoneNumber = substr($phoneNumber, 1);
+                                }
+                                $waLink = 'https://wa.me/' . $phoneNumber .
+                                '?text=Halo%20saya%20tertarik%20dengan%20lowongan%20' . urlencode($job->title);
+                                echo '<a href="' . $waLink . '" target="_blank" class="btn-contact-wa">WhatsApp</a>';
+                                }
+                                @endphp
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="empty-state empty-jobs-state">
+                        <p>Belum ada lowongan mitra yang sesuai dengan filter Anda.</p>
+                    </div>
+                    @endforelse
+                </div>
+            </div>
+
+            @if($jobs->count() > 6)
+            <div class="back-to-top">
+                <a href="#lowongan" class="btn-main back-to-top-btn">Kembali ke Atas</a>
+            </div>
+            @endif
         </div>
     </section>
 

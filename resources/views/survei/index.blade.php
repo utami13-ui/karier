@@ -19,6 +19,7 @@
 				<a href="/">Beranda</a>
 				<a href="{{ route('profile') }}">Profil</a>
 				<a href="{{ route('survei.index') }}" style="color:var(--primary);">Survei</a>
+				<a href="/#lowongan">Lowongan Mitra</a>
 				<div class="nav-auth">
 					<form method="POST" action="{{ route('logout') }}">
 						@csrf
@@ -50,20 +51,21 @@
 					<div class="question-number">Pertanyaan {{ $loop->iteration }} dari 32</div>
 					<div class="question-text">{{ $q->teks_pertanyaan }}</div>
 					<div class="question-options">
-						<label class="option-btn" data-value="1"><input type="radio" name="jawaban[{{ $q->id }}]"
-								value="1" required> Tidak</label>
-						<label class="option-btn" data-value="2"><input type="radio" name="jawaban[{{ $q->id }}]"
-								value="2">
-							Ragu</label>
-						<label class="option-btn" data-value="3"><input type="radio" name="jawaban[{{ $q->id }}]"
-								value="3">
-							Ya</label>
+						<label class="option-btn" data-value="1">
+							<input type="radio" name="jawaban[{{ $q->id }}]" value="1" required> Tidak
+						</label>
+						<label class="option-btn" data-value="2">
+							<input type="radio" name="jawaban[{{ $q->id }}]" value="2"> Ragu
+						</label>
+						<label class="option-btn" data-value="3">
+							<input type="radio" name="jawaban[{{ $q->id }}]" value="3"> Ya
+						</label>
 					</div>
 				</div>
 				@endforeach
-				<div class="submit-wrapper"><button type="submit" class="submit-survei" id="submitBtn" disabled>Lihat
-						Hasil
-						Rekomendasi</button></div>
+				<div class="submit-wrapper">
+					<button type="submit" class="submit-survei" id="submitBtn" disabled>Lihat Hasil Rekomendasi</button>
+				</div>
 			</form>
 		</div>
 	</div>

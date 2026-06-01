@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
+	/**
+	 * Menampilkan halaman profil pengguna dengan riwayat survei
+	 */
 	public function index()
 	{
 		$user = Auth::user();
@@ -20,9 +23,9 @@ class ProfileController extends Controller
 			$key = $survey->created_at->format('Y-m-d H:i:s');
 			if (!isset($surveyHistory[$key])) {
 				$surveyHistory[$key] = [
-					'id' => $survey->id,
+					'id'       => $survey->id,
 					'datetime' => $survey->created_at,
-					'results' => []
+					'results'  => []
 				];
 			}
 			$surveyHistory[$key]['results'][] = $survey;

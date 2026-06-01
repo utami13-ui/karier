@@ -16,6 +16,7 @@
             <div class="nav-links">
                 <a href="{{ route('profile') }}" style="color:var(--primary);">Profil</a>
                 <a href="{{ route('survei.index') }}">Survei</a>
+                <a href="/#lowongan">Lowongan Mitra</a>
                 <div class="nav-auth">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -32,7 +33,7 @@
             <div class="profil-sidebar">
                 <div class="profil-name">{{ $user->name }}</div>
                 <div class="profil-email">{{ $user->email }}</div>
-                <a href="{{ route('survei.index') }}" class="btn-survey">+ Mulai Survei Baru</a>
+                <a href="{{ route('survei.index') }}" class="btn-survey">Mulai Survei Baru</a>
                 <div class="stat-mini">
                     <div class="stat-item">
                         <div class="stat-number">{{ count($surveyHistory) }}</div>
